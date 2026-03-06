@@ -1,0 +1,16 @@
+services:
+  openevse_middleware:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: openevse_middleware
+    environment:
+      - MQTT_USERNAME=$MQTT_USERNAME
+      - MQTT_PASSWORD=$MQTT_PASSWORD
+    restart: always
+    network_mode: host
+    privileged: true
+
+networks:
+  mqtt_network:
+    driver: bridge
